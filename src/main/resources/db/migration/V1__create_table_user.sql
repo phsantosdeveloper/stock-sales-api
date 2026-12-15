@@ -1,0 +1,8 @@
+CREATE TABLE tb_user(
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(80) NOT NULL,
+    email VARCHAR(254) UNIQUE NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    birth_date DATE NOT NULL,
+    password VARCHAR(100) NOT NULL
+);
