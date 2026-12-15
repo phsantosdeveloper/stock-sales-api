@@ -1,0 +1,4 @@
+CREATE TABLE tb_category(
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(80) UNIQUE NOT NULL
+);
