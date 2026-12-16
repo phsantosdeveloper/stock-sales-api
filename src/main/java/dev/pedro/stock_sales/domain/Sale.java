@@ -9,6 +9,8 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -38,4 +40,12 @@ public class Sale {
 
     @Column(name = "total_value", precision = 10, scale = 2, nullable = false)
     private BigDecimal totalValue;
+
+    @OneToMany(mappedBy = "sale", cascade = CascadeType.PERSIST)
+    private List<SaleItem> items = new ArrayList<>();
+
+    public void addItem(SaleItem item) {
+        items.add(item);
+        item.setSale(this);
+    }
 }
