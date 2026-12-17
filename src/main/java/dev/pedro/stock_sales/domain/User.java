@@ -1,5 +1,6 @@
 package dev.pedro.stock_sales.domain;
 
+import dev.pedro.stock_sales.domain.enums.Role;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -30,4 +31,8 @@ public class User {
 
     @Column(length = 100, nullable = false)
     private String password;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20, nullable = false)
+    private Role role;
 }

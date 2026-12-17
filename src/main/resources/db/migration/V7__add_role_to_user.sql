@@ -1,0 +1,3 @@
+ALTER TABLE tb_user
+    ADD COLUMN role VARCHAR(20) NOT NULL CHECK (role IN ('ADMIN', 'SELLER')
+);
