@@ -1,9 +1,7 @@
 package dev.pedro.stock_sales.domain;
 
 import jakarta.persistence.*;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.HashSet;
@@ -12,6 +10,7 @@ import java.util.Set;
 @Entity
 @Getter
 @Setter
+@NoArgsConstructor
 @Table(name = "tb_product")
 public class Product {
 
@@ -46,4 +45,14 @@ public class Product {
         inverseJoinColumns = @JoinColumn(name = "category_id")
     )
     private Set<Category> categories = new HashSet<>();
+
+    @Builder
+    public Product(Long id, String name, String description, BigDecimal price, String barcode, Integer stockQuantity) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.barcode = barcode;
+        this.stockQuantity = stockQuantity;
+    }
 }

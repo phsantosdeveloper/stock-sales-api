@@ -1,9 +1,8 @@
 package dev.pedro.stock_sales.handler;
 
-import dev.pedro.stock_sales.exception.DuplicateNameException;
-import dev.pedro.stock_sales.exception.NotAllowedException;
-import dev.pedro.stock_sales.exception.ResourceNotFoundException;
+import dev.pedro.stock_sales.exception.*;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -27,9 +26,25 @@ public class GlobalExceptionHandler {
         return buildProblem(HttpStatus.CONFLICT, "Duplicate name", e.getMessage(), request);
     }
 
+    @ExceptionHandler(DuplicateBarcodeException.class)
+    public ProblemDetail handleDuplicateBarcode(DuplicateBarcodeException e, HttpServletRequest request) {
+        return buildProblem(HttpStatus.CONFLICT, "Duplicate barcode", e.getMessage(), request);
+    }
+
     @ExceptionHandler(NotAllowedException.class)
     public ProblemDetail handleNotAllowedException(NotAllowedException e, HttpServletRequest request) {
         return buildProblem(HttpStatus.CONFLICT, "Not allowed", e.getMessage(), request);
+    }
+
+    @ExceptionHandler(InsufficientStockException.class)
+    public ProblemDetail handleInsufficientStockException(InsufficientStockException e, HttpServletRequest request) {
+        return buildProblem(HttpStatus.CONFLICT, "Insufficient stock", e.getMessage(), request);
+    }
+
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ProblemDetail handleOptimisticLocking(OptimisticLockingFailureException e, HttpServletRequest request) {
+        return buildProblem(HttpStatus.CONFLICT, "Concurrent update",
+                "The resource was modified by another request. Please reload and try again.", request);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
