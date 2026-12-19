@@ -4,9 +4,11 @@ import dev.pedro.stock_sales.domain.Category;
 import dev.pedro.stock_sales.dto.CategoryRequest;
 import dev.pedro.stock_sales.dto.CategoryResponse;
 import dev.pedro.stock_sales.exception.DuplicateNameException;
+import dev.pedro.stock_sales.exception.NotAllowedException;
 import dev.pedro.stock_sales.exception.ResourceNotFoundException;
 import dev.pedro.stock_sales.mapper.CategoryMapper;
 import dev.pedro.stock_sales.repository.CategoryRepository;
+import dev.pedro.stock_sales.repository.ProductRepository;
 import dev.pedro.stock_sales.service.CategoryService;
 import dev.pedro.stock_sales.tests.Factory;
 import org.junit.jupiter.api.Assertions;
@@ -26,6 +28,9 @@ public class CategoryServiceTest {
 
     @Mock
     private CategoryRepository repository;
+
+    @Mock
+    private ProductRepository productRepository;
 
     @Spy
     private CategoryMapper mapper = new CategoryMapper();
@@ -182,5 +187,15 @@ public class CategoryServiceTest {
         );
 
         verify(repository, times(1)).findById(nonExistingId);
+    }
+
+    @Test
+    public void deleteShouldThrowNotAllowedExceptionWhenCategoryHasProducts() {
+        when(repository.findById(existingId)).thenReturn(Optional.of(cat));
+        when(productRepository.existsByCategoriesId(existingId)).thenReturn(true);
+
+        Assertions.assertThrows(NotAllowedException.class, () -> service.delete(existingId));
+
+        verify(repository, never()).delete(any());
     }
 }

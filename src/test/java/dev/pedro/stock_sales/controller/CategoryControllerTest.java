@@ -3,6 +3,7 @@ package dev.pedro.stock_sales.controller;
 import dev.pedro.stock_sales.dto.CategoryRequest;
 import dev.pedro.stock_sales.dto.CategoryResponse;
 import dev.pedro.stock_sales.exception.DuplicateNameException;
+import dev.pedro.stock_sales.exception.NotAllowedException;
 import dev.pedro.stock_sales.exception.ResourceNotFoundException;
 import dev.pedro.stock_sales.service.CategoryService;
 import dev.pedro.stock_sales.tests.Factory;
@@ -39,6 +40,7 @@ public class CategoryControllerTest {
     private CategoryRequest catRequest;
     private CategoryResponse catResponse;
     private Long existingId;
+    private Long dependentId;
     private Long nonExistingId;
     private List<CategoryResponse> catsResponse;
 
@@ -47,6 +49,7 @@ public class CategoryControllerTest {
         catRequest = Factory.createCategoryRequest();
         catResponse = Factory.createCategoryResponse();
         existingId = 1L;
+        dependentId = 2L;
         nonExistingId = 99L;
         catsResponse = List.of(catResponse);
     }
@@ -180,7 +183,7 @@ public class CategoryControllerTest {
     }
 
     @Test
-    public void deleteShouldReturnNoContentWhenIdExists() throws Exception {
+    public void deleteShouldReturnNoContentWhenIdExistsAndHasNotProducts() throws Exception {
         mockMvc.perform(delete("/categories/{id}", existingId))
                 .andExpect(status().isNoContent());
     }
@@ -191,5 +194,13 @@ public class CategoryControllerTest {
 
         mockMvc.perform(delete("/categories/{id}", nonExistingId))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    public void deleteShouldReturnConflictWhenCategoryHasProducts() throws Exception {
+        doThrow(NotAllowedException.class).when(service).delete(dependentId);
+
+        mockMvc.perform(delete("/categories/{id}", dependentId))
+                .andExpect(status().isConflict());
     }
 }

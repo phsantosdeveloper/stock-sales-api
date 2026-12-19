@@ -1,6 +1,7 @@
 package dev.pedro.stock_sales.handler;
 
 import dev.pedro.stock_sales.exception.DuplicateNameException;
+import dev.pedro.stock_sales.exception.NotAllowedException;
 import dev.pedro.stock_sales.exception.ResourceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -24,6 +25,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DuplicateNameException.class)
     public ProblemDetail handleDuplicateName(DuplicateNameException e, HttpServletRequest request) {
         return buildProblem(HttpStatus.CONFLICT, "Duplicate name", e.getMessage(), request);
+    }
+
+    @ExceptionHandler(NotAllowedException.class)
+    public ProblemDetail handleNotAllowedException(NotAllowedException e, HttpServletRequest request) {
+        return buildProblem(HttpStatus.CONFLICT, "Not allowed", e.getMessage(), request);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

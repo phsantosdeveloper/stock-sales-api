@@ -4,9 +4,11 @@ import dev.pedro.stock_sales.domain.Category;
 import dev.pedro.stock_sales.dto.CategoryRequest;
 import dev.pedro.stock_sales.dto.CategoryResponse;
 import dev.pedro.stock_sales.exception.DuplicateNameException;
+import dev.pedro.stock_sales.exception.NotAllowedException;
 import dev.pedro.stock_sales.exception.ResourceNotFoundException;
 import dev.pedro.stock_sales.mapper.CategoryMapper;
 import dev.pedro.stock_sales.repository.CategoryRepository;
+import dev.pedro.stock_sales.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,10 +18,12 @@ import java.util.List;
 public class CategoryService {
 
     private final CategoryRepository repository;
+    private final ProductRepository productRepository;
     private final CategoryMapper mapper;
 
-    public CategoryService(CategoryRepository repository, CategoryMapper mapper) {
+    public CategoryService(CategoryRepository repository, ProductRepository productRepository, CategoryMapper mapper) {
         this.repository = repository;
+        this.productRepository = productRepository;
         this.mapper = mapper;
     }
 
@@ -55,6 +59,9 @@ public class CategoryService {
     @Transactional
     public void delete(Long id) {
         Category cat = searchCategory(id);
+        if(productRepository.existsByCategoriesId(id)) {
+            throw new NotAllowedException("It is not possible to delete a category that contains products");
+        }
         repository.delete(cat);
     }
 
