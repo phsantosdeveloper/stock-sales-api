@@ -3,6 +3,9 @@ package pedro.dev.stock_sales.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
@@ -18,4 +21,8 @@ public class Category {
 
     @Column(length = 100, nullable = false, unique = true)
     private String name;
+
+    @Builder.Default
+    @OneToMany(mappedBy = "category")
+    private List<Product> products = new ArrayList<>();
 }
