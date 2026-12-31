@@ -1,0 +1,9 @@
+CREATE TABLE tb_sale (
+    id BIGSERIAL PRIMARY KEY,
+    moment TIMESTAMP WITH TIME ZONE NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'COMPLETED',
+    method_payment VARCHAR(20) NOT NULL,
+    seller_id BIGINT NOT NULL REFERENCES tb_user(id),
+    total NUMERIC(10, 2) NOT NULL,
+    canceled_at TIMESTAMP WITH TIME ZONE
+);
