@@ -1,7 +1,7 @@
 package pedro.dev.stock_sales.service;
 
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import pedro.dev.stock_sales.dto.CategoryRequestDTO;
 import pedro.dev.stock_sales.dto.CategoryResponseDTO;
 import pedro.dev.stock_sales.exception.DuplicateResourceException;
@@ -45,7 +45,7 @@ public class CategoryService {
 
     @Transactional
     public CategoryResponseDTO update(Long id, CategoryRequestDTO request) {
-        validateName(request.name());
+        validateName(request.name(), id);
         Category category = searchCategory(id);
         mapper.update(request, category);
         category = repository.save(category);
