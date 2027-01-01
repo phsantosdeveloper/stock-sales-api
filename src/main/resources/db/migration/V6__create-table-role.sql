@@ -1,0 +1,4 @@
+CREATE TABLE tb_role (
+    id BIGSERIAL PRIMARY KEY,
+    authority VARCHAR(20) NOT NULL
+);
