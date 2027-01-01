@@ -8,6 +8,8 @@ import pedro.dev.stock_sales.model.enums.SaleStatus;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @NoArgsConstructor
@@ -44,4 +46,13 @@ public class Sale {
 
     @Column(name = "canceled_at")
     private Instant canceledAt;
+
+    @Builder.Default
+    @OneToMany(mappedBy = "sale", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<SaleItem> items = new ArrayList<>();
+
+    public void addItem(SaleItem item) {
+        items.add(item);
+        item.setSale(this);
+    }
 }
