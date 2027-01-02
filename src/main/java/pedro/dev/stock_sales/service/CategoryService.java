@@ -45,8 +45,8 @@ public class CategoryService {
 
     @Transactional
     public CategoryResponseDTO update(Long id, CategoryRequestDTO request) {
-        validateName(request.name(), id);
         Category category = searchCategory(id);
+        validateName(request.name(), id);
         mapper.update(request, category);
         category = repository.save(category);
         return mapper.toResponse(category);
